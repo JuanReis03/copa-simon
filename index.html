@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Copa Simon 2.0</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: arte de transmissão esportiva — fundo em degradê verde, títulos itálicos gigantes, cartões brancos com faixas de zona (classificado/eliminado) e confrontos "escudo X escudo". Visual único, sempre nesse verde. */
+:root {
+  --g-deep: #03301b;
+  --g-mid: #0a6a35;
+  --g-bright: #1fa553;
+  --lime: #c5f136;
+  --white: #ffffff;
+  --ink: #0e2118;
+  --ink-2: #5a6d63;
+  --row-alt: #f1f6f2;
+  --field: #e9f1eb;
+  --field-line: #cbdcd0;
+  --zone-q: #3fbcc2;
+  --zone-q-soft: #dff4f4;
+  --zone-out: #e0514f;
+  --zone-out-soft: #fbe3e2;
+  --lower: #f07a2a;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--g-deep); color: var(--white); font-family: var(--body); font-size: 14px; line-height: 1.45; position: relative; isolation: isolate; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1;
+  background:
+    repeating-linear-gradient(112deg, rgba(255,255,255,.035) 0 46px, transparent 46px 120px),
+    radial-gradient(ellipse at 85% 0%, rgba(197,241,54,.28), transparent 55%),
+    linear-gradient(165deg, var(--g-deep) 0%, var(--g-mid) 48%, var(--g-bright) 100%); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 26px 56px; display: grid; gap: 26px; }
+
+/* Cabeçalho */
+.hero { display: grid; gap: 8px; }
+.tag { justify-self: start; font-family: var(--display); font-style: italic; font-weight: 800; font-size: clamp(14px, 2.4vw, 19px); letter-spacing: .05em; text-transform: uppercase; color: var(--lime); border: 2px solid var(--lime); padding: 2px 12px; transform: skewX(-8deg); }
+.hero h1 { margin: 0; font-family: var(--display); font-style: italic; font-weight: 900; font-size: clamp(52px, 11vw, 104px); line-height: .88; letter-spacing: -.01em; text-transform: uppercase; text-wrap: balance; text-shadow: 0 4px 18px rgba(0,0,0,.25); }
+.hero h1 span { color: var(--lime); }
+.hero p { margin: 0; font-family: var(--display); font-style: italic; font-weight: 700; font-size: clamp(18px, 3vw, 26px); text-transform: uppercase; letter-spacing: .02em; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.tabs a { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 19px; letter-spacing: .03em; text-transform: uppercase; color: var(--white); text-decoration: none; padding: 6px 18px; border: 2px solid rgba(255,255,255,.55); border-radius: 999px; }
+.tabs a[aria-current="page"] { background: var(--lime); border-color: var(--lime); color: var(--g-deep); }
+.tabs a:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+.sync { font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; background: rgba(0,0,0,.22); padding: 5px 12px; border-radius: 999px; }
+.sync i { width: 8px; height: 8px; border-radius: 50%; background: #b9c7bf; display: inline-block; }
+.sync.live i { background: var(--lime); box-shadow: 0 0 0 3px rgba(197,241,54,.3); }
+.sync.warn i { background: var(--lower); }
+
+/* Títulos de seção */
+section.block { display: grid; gap: 14px; }
+.sec-head { display: grid; gap: 6px; }
+.sec-head .kick { justify-self: start; font-family: var(--display); font-style: italic; font-weight: 800; font-size: 16px; text-transform: uppercase; letter-spacing: .04em; color: var(--g-deep); background: var(--lime); padding: 1px 10px; transform: skewX(-8deg); }
+.sec-head .kick.lower { background: var(--lower); color: var(--white); }
+h2 { margin: 0; font-family: var(--display); font-style: italic; font-weight: 900; font-size: clamp(34px, 6vw, 52px); line-height: .95; text-transform: uppercase; text-wrap: balance; }
+.sec-head p { margin: 0; color: rgba(255,255,255,.82); max-width: 70ch; font-size: 13px; }
+h3 { margin: 0; font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; }
+
+/* Escudo genérico nas cores do time */
+.crest { --c1: #888; --c2: #fff; --tx: #fff; width: 36px; height: 40px; flex: none; display: inline-grid; place-items: center; background: var(--c1); color: var(--tx);
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .02em; position: relative; }
+.crest::after { content: ""; position: absolute; inset: 0; clip-path: inherit; box-shadow: inset 0 0 0 2px var(--c2); pointer-events: none; }
+.crest b { transform: translateY(-3px); text-shadow: 0 1px 1px rgba(0,0,0,.35); }
+.crest.lg { width: 60px; height: 68px; font-size: 20px; }
+.crest.sm { width: 28px; height: 31px; font-size: 10px; }
+.crest.tbd { --c1: #d5e0d9; --tx: #6c7e74; }
+.crest.tbd b { text-shadow: none; }
+
+/* Próximo jogo */
+.next { background: var(--white); color: var(--ink); border-radius: 12px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.22); }
+.next .nh { background: var(--lime); color: var(--g-deep); font-family: var(--display); font-style: italic; font-weight: 800; font-size: 18px; text-transform: uppercase; padding: 6px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.next .nb { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 18px 16px 20px; }
+.next .team { display: grid; justify-items: center; gap: 6px; text-align: center; min-width: 0; }
+.next .team b { font-family: var(--display); font-style: italic; font-weight: 900; font-size: clamp(24px, 5vw, 40px); line-height: 1; text-transform: uppercase; }
+.next .team small { color: var(--ink-2); font-size: 12px; font-weight: 600; }
+.next .x { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 5vw, 44px); color: var(--g-bright); font-style: italic; }
+
+.champ { background: var(--lime); color: var(--g-deep); border-radius: 12px; padding: 22px 16px; text-align: center; display: grid; justify-items: center; gap: 6px; box-shadow: 0 16px 40px rgba(0,0,0,.22); }
+.champ small { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 18px; text-transform: uppercase; }
+.champ strong { font-family: var(--display); font-style: italic; font-weight: 900; font-size: clamp(42px, 9vw, 76px); line-height: .9; text-transform: uppercase; }
+
+/* Tabelas */
+.tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 18px; }
+.tcard { background: var(--white); color: var(--ink); border-radius: 12px; overflow: hidden; min-width: 0; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+.tcard header { background: var(--g-deep); color: var(--white); padding: 9px 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.tcard header h3 { font-size: 24px; }
+.tcard header span { font-size: 12px; color: var(--lime); font-weight: 600; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 6px; text-align: center; white-space: nowrap; }
+th { font-size: 11px; color: var(--g-mid); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding-block: 8px 6px; }
+td.pl, th.pl { text-align: left; }
+tbody tr:nth-child(even) { background: var(--row-alt); }
+tbody tr.q { background: var(--zone-q-soft); }
+td.pos { width: 38px; font-family: var(--display); font-weight: 800; font-size: 20px; color: var(--g-mid); }
+tr.q td.pos { background: var(--zone-q); color: var(--white); }
+td.pts { font-weight: 800; font-size: 16px; }
+.plc { display: flex; align-items: center; gap: 10px; }
+.plc b { display: block; font-weight: 700; font-size: 14px; }
+.plc small { display: block; color: var(--ink-2); font-size: 11px; }
+.tnote { padding: 8px 14px 10px; font-size: 11px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--field-line); }
+.tnote i { width: 12px; height: 12px; background: var(--zone-q); display: inline-block; border-radius: 2px; }
+
+/* Rodadas */
+.round { display: grid; gap: 10px; }
+.round-head { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.round-head h3 { font-size: 26px; }
+.round-head span { font-size: 13px; color: rgba(255,255,255,.82); }
+.grid4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+
+/* Cartão de jogo */
+.match { background: var(--white); color: var(--ink); border-radius: 10px; overflow: hidden; min-width: 0; display: grid; align-content: start; box-shadow: 0 8px 22px rgba(0,0,0,.16); }
+.match.next-up { box-shadow: 0 0 0 3px var(--lime), 0 8px 22px rgba(0,0,0,.2); }
+.match > header { background: var(--lime); color: var(--g-deep); display: flex; justify-content: space-between; gap: 8px; padding: 4px 12px; font-family: var(--display); font-style: italic; font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: .02em; }
+.match.lowerb > header { background: var(--lower); color: var(--white); }
+.match.finalb > header { background: var(--g-deep); color: var(--lime); }
+.mb { display: grid; grid-template-columns: minmax(0,1fr) auto auto auto minmax(0,1fr); align-items: center; gap: 6px; padding: 12px 10px; }
+.tm { display: grid; justify-items: center; gap: 4px; text-align: center; min-width: 0; }
+.tm b { font-weight: 700; font-size: 13px; line-height: 1.15; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm small { color: var(--ink-2); font-size: 11px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm.tbd b { color: var(--ink-2); font-weight: 600; font-style: italic; white-space: normal; }
+.tm.win b { color: var(--g-mid); font-weight: 800; }
+.tm.lose b, .tm.lose small { opacity: .55; }
+.vsx { font-family: var(--display); font-style: italic; font-weight: 900; font-size: 20px; color: var(--g-bright); }
+.score { width: 44px; height: 44px; text-align: center; font-family: var(--display); font-weight: 800; font-size: 26px; background: var(--field); color: var(--ink); border: 2px solid var(--field-line); border-radius: 8px; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
+.score::-webkit-outer-spin-button, .score::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.score:focus { outline: none; border-color: var(--g-bright); box-shadow: 0 0 0 3px rgba(31,165,83,.25); }
+.score:disabled { opacity: .5; }
+.mfoot { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 7px 12px 9px; border-top: 1px solid var(--field-line); font-size: 12px; color: var(--ink-2); background: var(--row-alt); }
+.mfoot.warn { color: #a5470f; font-weight: 600; }
+.mfoot button, .clr { font: inherit; font-size: 12px; font-weight: 600; background: var(--white); color: var(--ink); border: 1px solid var(--field-line); border-radius: 999px; padding: 3px 11px; cursor: pointer; }
+.mfoot button[aria-pressed="true"] { background: var(--g-mid); color: var(--white); border-color: var(--g-mid); }
+.mfoot button:focus-visible { outline: 2px solid var(--g-bright); outline-offset: 2px; }
+.clr { margin-left: auto; background: transparent; border-color: transparent; color: var(--ink-2); text-decoration: underline; }
+.mnote { padding: 0 12px 12px; font-size: 12px; color: var(--ink-2); text-align: center; }
+
+/* Chave */
+.bracket { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(290px, 1fr); gap: 14px; overflow-x: auto; padding-bottom: 8px; }
+.col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.col > h3 { font-size: 20px; }
+.col .stack { display: flex; flex-direction: column; justify-content: space-around; gap: 12px; flex: 1; }
+.status { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 8px; }
+.chip { display: grid; grid-template-columns: 6px auto 1fr auto; align-items: center; gap: 10px; background: var(--white); color: var(--ink); border-radius: 8px; overflow: hidden; padding-right: 10px; min-height: 46px; }
+.chip > i { align-self: stretch; }
+.chip span { font-weight: 700; font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip em { font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; }
+.chip.s0 > i { background: var(--zone-q); } .chip.s0 em { background: var(--zone-q-soft); color: #137a80; }
+.chip.s1 > i { background: var(--lower); } .chip.s1 em { background: #fde8d8; color: #a5470f; }
+.chip.s2 > i { background: var(--zone-out); } .chip.s2 em { background: var(--zone-out-soft); color: #a32d2b; }
+.chip.s2 { opacity: .78; }
+.chip.champ-chip > i { background: var(--lime); } .chip.champ-chip em { background: var(--lime); color: var(--g-deep); }
+.err { justify-self: start; background: var(--zone-out); color: var(--white); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 6px; margin: 0; }
+.foot { font-size: 12px; color: rgba(255,255,255,.7); margin: 0; }
+@media (max-width: 380px) { .mb { gap: 4px; padding-inline: 6px; } .score { width: 40px; } }
+@media (prefers-reduced-motion: no-preference) { .match { transition: box-shadow .2s; } }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="tag">Edição Formatura · Salvador · Jan 2027</span>
+    <h1>Copa Simon <span>2.0</span></h1>
+    <p>10 jogadores · PES 2021 Football Life</p>
+  </header>
+  <div class="bar">
+    <nav class="tabs" aria-label="Formato do campeonato">
+      <a href="#grupos" id="tab-grupos">Grupos + mata-mata</a>
+      <a href="#dupla" id="tab-dupla">Dupla eliminação</a>
+    </nav>
+    <span class="sync" id="sync"><i></i><span id="sync-txt">Conectando…</span></span>
+  </div>
+  <p class="err" id="err" hidden></p>
+  <main id="view" style="display:grid;gap:30px"></main>
+  <p class="foot">Escudos ilustrativos nas cores de cada time.</p>
+</div>
+
+<script>
+const PL = {
+  tuao:   { n: "Tuão",       t: "Botafogo",     s: "BOT", seed: 1,  c: ["#111111", "#ffffff", "#ffffff"] },
+  juan:   { n: "Juan",       t: "Corinthians",  s: "COR", seed: 2,  c: ["#ffffff", "#111111", "#111111"] },
+  chico:  { n: "Chico",      t: "Boca Juniors", s: "BOC", seed: 3,  c: ["linear-gradient(#0b3d91 0 36%, #f6c700 36% 60%, #0b3d91 60%)", "#0b3d91", "#ffffff"] },
+  dely:   { n: "Dely",       t: "Cruzeiro",     s: "CRU", seed: 4,  c: ["#1546a0", "#ffffff", "#ffffff"] },
+  mello:  { n: "Caio Mello", t: "São Paulo",    s: "SAO", seed: 5,  c: ["linear-gradient(#ffffff 0 58%, #d71920 58% 72%, #ffffff 72% 79%, #111111 79%)", "#111111", "#d71920"] },
+  viana:  { n: "Caio Viana", t: "Santos",       s: "SAN", seed: 6,  c: ["#ffffff", "#111111", "#111111"] },
+  arthur: { n: "Arthur",     t: "River Plate",  s: "RIV", seed: 7,  c: ["linear-gradient(135deg, #ffffff 0 38%, #e30613 38% 62%, #ffffff 62%)", "#e30613", "#111111"] },
+  bern:   { n: "Bernadino",  t: "Palmeiras",    s: "PAL", seed: 8,  c: ["#006437", "#ffffff", "#ffffff"] },
+  icaro:  { n: "Ícaro",      t: "Fluminense",   s: "FLU", seed: 9,  c: ["linear-gradient(90deg, #8a1538 0 34%, #ffffff 34% 66%, #00613c 66%)", "#8a1538", "#111111"] },
+  davi:   { n: "Davi",       t: "Flamengo",     s: "FLA", seed: 10, c: ["repeating-linear-gradient(#c8102e 0 7px, #111111 7px 14px)", "#111111", "#ffffff"] },
+};
+const GROUPS = { A: ["tuao", "chico", "viana", "arthur", "davi"], B: ["juan", "dely", "mello", "bern", "icaro"] };
+const ROUNDS = [
+  { folga: ["viana", "mello"], m: [["tuao","davi"],["juan","icaro"],["arthur","chico"],["bern","dely"]] },
+  { folga: ["chico", "dely"],  m: [["viana","tuao"],["mello","juan"],["davi","arthur"],["icaro","bern"]] },
+  { folga: ["tuao", "juan"],   m: [["chico","davi"],["dely","icaro"],["arthur","viana"],["bern","mello"]] },
+  { folga: ["davi", "icaro"],  m: [["viana","chico"],["mello","dely"],["tuao","arthur"],["juan","bern"]] },
+  { folga: ["arthur", "bern"], m: [["chico","tuao"],["dely","juan"],["davi","viana"],["icaro","mello"]] },
+];
+
+/* ---------- Formato 1: grupos ---------- */
+const GM = [];
+ROUNDS.forEach((r, ri) => r.m.forEach((pair, i) => {
+  const n = GM.length + 1;
+  GM.push({ id: "g" + n, n, grp: i % 2 === 0 ? "A" : "B", round: ri + 1, h: { p: pair[0] }, a: { p: pair[1] }, ko: false });
+}));
+GM.push({ id: "g21", n: 21, tag: "Semifinal 1", h: { grp: "A", pos: 1 }, a: { grp: "B", pos: 2 }, ko: true });
+GM.push({ id: "g22", n: 22, tag: "Semifinal 2", h: { grp: "B", pos: 1 }, a: { grp: "A", pos: 2 }, ko: true });
+GM.push({ id: "g23", n: 23, tag: "Grande final", h: { w: "g21" }, a: { w: "g22" }, ko: true, best: true, fin: true });
+
+/* ---------- Formato 2: dupla eliminação ---------- */
+const P = p => ({ p }), W = id => ({ w: id }), L = id => ({ l: id });
+const DM = [
+  { id: "d1",  n: 1,  br: "U", col: "Preliminar",           h: P("bern"),   a: P("icaro") },
+  { id: "d2",  n: 2,  br: "U", col: "Preliminar",           h: P("arthur"), a: P("davi") },
+  { id: "d3",  n: 3,  br: "U", col: "Quartas de final",     h: P("tuao"),   a: W("d1") },
+  { id: "d4",  n: 4,  br: "U", col: "Quartas de final",     h: P("dely"),   a: P("mello") },
+  { id: "d5",  n: 5,  br: "U", col: "Quartas de final",     h: P("chico"),  a: P("viana") },
+  { id: "d6",  n: 6,  br: "U", col: "Quartas de final",     h: P("juan"),   a: W("d2") },
+  { id: "d7",  n: 7,  br: "U", col: "Semifinais",           h: W("d3"),     a: W("d4") },
+  { id: "d8",  n: 8,  br: "U", col: "Semifinais",           h: W("d5"),     a: W("d6") },
+  { id: "d9",  n: 9,  br: "U", col: "Final dos vencedores", h: W("d7"),     a: W("d8") },
+  { id: "d10", n: 10, br: "L", col: "Repescagem 1",         h: L("d1"),     a: L("d4") },
+  { id: "d11", n: 11, br: "L", col: "Repescagem 1",         h: L("d2"),     a: L("d5") },
+  { id: "d12", n: 12, br: "L", col: "Repescagem 2",         h: W("d10"),    a: L("d6") },
+  { id: "d13", n: 13, br: "L", col: "Repescagem 2",         h: W("d11"),    a: L("d3") },
+  { id: "d14", n: 14, br: "L", col: "Quartas lower",        h: W("d12"),    a: L("d7") },
+  { id: "d15", n: 15, br: "L", col: "Quartas lower",        h: W("d13"),    a: L("d8") },
+  { id: "d16", n: 16, br: "L", col: "Semifinal lower",      h: W("d14"),    a: W("d15") },
+  { id: "d17", n: 17, br: "L", col: "Final lower",          h: W("d16"),    a: L("d9") },
+  { id: "d18", n: 18, br: "G", col: "Grande final",         h: W("d9"),     a: W("d17"), fin: true },
+  { id: "d19", n: 19, br: "G", col: "Jogo de reset",        h: W("d9"),     a: W("d17"), reset: true, fin: true },
+];
+DM.forEach(m => m.ko = true);
+const BY = {}; [...GM, ...DM].forEach(m => BY[m.id] = m);
+
+/* ---------- Estado ---------- */
+const store = { grupos: {}, dupla: {} };
+const collOf = id => id[0] === "g" ? "grupos" : "dupla";
+const rec = id => store[collOf(id)][id] || {};
+const num = v => (typeof v === "number" && Number.isInteger(v) && v >= 0 && v < 100) ? v : null;
+function clean(o) { o = o || {}; return { h: num(o.h), a: num(o.a), pen: (o.pen === "h" || o.pen === "a") ? o.pen : null }; }
+
+function outcome(m) {
+  const r = rec(m.id);
+  if (r.h == null || r.a == null) return null;
+  if (r.h > r.a) return "h";
+  if (r.a > r.h) return "a";
+  if (!m.ko) return "x";
+  return r.pen || null;
+}
+
+/* ---------- Classificação ---------- */
+function standings(g) {
+  const rows = {};
+  GROUPS[g].forEach(p => rows[p] = { p, j: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0 });
+  const played = [];
+  GM.filter(m => m.grp === g).forEach(m => {
+    const r = rec(m.id); if (r.h == null || r.a == null) return;
+    played.push(m);
+    const H = rows[m.h.p], A = rows[m.a.p];
+    H.j++; A.j++; H.gp += r.h; H.gc += r.a; A.gp += r.a; A.gc += r.h;
+    if (r.h > r.a) { H.v++; A.d++; } else if (r.a > r.h) { A.v++; H.d++; } else { H.e++; A.e++; }
+  });
+  const list = Object.values(rows).map(x => ({ ...x, pts: x.v * 3 + x.e, sg: x.gp - x.gc }));
+  const h2h = (x, y) => {
+    const m = played.find(m => (m.h.p === x && m.a.p === y) || (m.h.p === y && m.a.p === x));
+    if (!m) return 0;
+    const o = outcome(m); if (o === "x") return 0;
+    return (o === "h" ? m.h.p : m.a.p) === x ? -1 : 1;
+  };
+  list.sort((x, y) => y.pts - x.pts || y.sg - x.sg || y.gp - x.gp || h2h(x.p, y.p) || PL[x.p].seed - PL[y.p].seed);
+  return { list, done: played.length === 10, played: played.length };
+}
+
+function resolve(ref) {
+  if (ref.p) return { id: ref.p };
+  if (ref.grp) {
+    const s = standings(ref.grp);
+    const lbl = `${ref.pos}º do Grupo ${ref.grp}`;
+    if (s.done) return { id: s.list[ref.pos - 1].p, label: lbl };
+    return { tbd: true, label: lbl, prov: s.played ? s.list[ref.pos - 1].p : null };
+  }
+  const src = BY[ref.w || ref.l];
+  const o = outcome(src);
+  const lbl = (ref.w ? "Vencedor" : "Perdedor") + " do jogo " + src.n;
+  if (!o) return { tbd: true, label: lbl };
+  const sides = sidesOf(src);
+  const s = sides[ref.w ? o : (o === "h" ? "a" : "h")];
+  return s.id ? { id: s.id, label: lbl } : { tbd: true, label: lbl };
+}
+function campaign(p) {
+  const g = GROUPS.A.includes(p) ? "A" : "B";
+  return standings(g).list.find(r => r.p === p);
+}
+function sidesOf(m) {
+  let h = resolve(m.h), a = resolve(m.a);
+  if (m.best && h.id && a.id) {
+    const x = campaign(h.id), y = campaign(a.id);
+    if (y.pts > x.pts || (y.pts === x.pts && (y.sg > x.sg || (y.sg === x.sg && y.gp > x.gp)))) [h, a] = [a, h];
+  }
+  return { h, a };
+}
+function active(m) {
+  if (m.reset) return outcome(BY.d18) === "a";
+  const s = sidesOf(m); return !!(s.h.id && s.a.id);
+}
+
+/* ---------- Render ---------- */
+let canWrite = true;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nameOf = id => PL[id].n;
+function crest(id, size = "") {
+  if (!id) return `<span class="crest tbd ${size}" aria-hidden="true"><b>?</b></span>`;
+  const [c1, c2, tx] = PL[id].c;
+  return `<span class="crest ${size}" style="--c1:${c1};--c2:${c2};--tx:${tx};background:${c1}" aria-hidden="true"><b>${PL[id].s}</b></span>`;
+}
+
+function teamHTML(s, cls, sub) {
+  if (s.id) {
+    const extra = [PL[s.id].t, sub].filter(Boolean).join(" · ");
+    return `<div class="tm ${cls}">${crest(s.id)}<b>${esc(nameOf(s.id))}</b><small>${esc(extra)}</small></div>`;
+  }
+  const prov = s.prov ? `Hoje: ${nameOf(s.prov)}` : "A definir";
+  return `<div class="tm tbd">${crest(null)}<b>${esc(s.label)}</b><small>${esc(prov)}</small></div>`;
+}
+function inputHTML(m, key, s, enabled) {
+  const r = rec(m.id);
+  const v = r[key] == null ? "" : r[key];
+  const label = `Gols de ${s.id ? nameOf(s.id) : s.label} no jogo ${m.n}`;
+  return `<input class="score" id="in-${m.id}-${key}" data-id="${m.id}" data-k="${key}" type="number" inputmode="numeric" min="0" max="99" value="${v}" aria-label="${esc(label)}" ${enabled ? "" : "disabled"}>`;
+}
+
+function matchHTML(m, opts = {}) {
+  const s = sidesOf(m), o = outcome(m), r = rec(m.id);
+  const cls = ["match"];
+  if (opts.br === "L") cls.push("lowerb");
+  if (m.fin) cls.push("finalb");
+  if (opts.next) cls.push("next-up");
+  const enabled = canWrite && active(m);
+  const st = k => (o && o !== "x") ? (o === k ? "win" : "lose") : "";
+  let foot = "";
+  if (m.ko && r.h != null && r.a != null && r.h === r.a && s.h.id && s.a.id) {
+    foot = `<div class="mfoot ${r.pen ? "" : "warn"}">${r.pen ? "Pênaltis:" : "Empate. Quem ganhou nos pênaltis?"}
+      <button type="button" data-pen="h" data-id="${m.id}" aria-pressed="${r.pen === "h"}" ${canWrite ? "" : "disabled"}>${esc(nameOf(s.h.id))}</button>
+      <button type="button" data-pen="a" data-id="${m.id}" aria-pressed="${r.pen === "a"}" ${canWrite ? "" : "disabled"}>${esc(nameOf(s.a.id))}</button>
+      ${canWrite ? `<button type="button" class="clr" data-clear="${m.id}">Apagar placar</button>` : ""}</div>`;
+  } else if ((r.h != null || r.a != null) && canWrite) {
+    foot = `<div class="mfoot"><button type="button" class="clr" data-clear="${m.id}">Apagar placar</button></div>`;
+  }
+  return `<article class="${cls.join(" ")}">
+    <header><span>Jogo ${m.n}</span><span>${esc(opts.tag || m.tag || "")}</span></header>
+    <div class="mb">
+      ${teamHTML(s.h, st("h"), m.ko ? "" : "casa")}
+      ${inputHTML(m, "h", s.h, enabled)}
+      <span class="vsx">X</span>
+      ${inputHTML(m, "a", s.a, enabled)}
+      ${teamHTML(s.a, st("a"), m.ko ? "" : "fora")}
+    </div>
+    ${opts.note ? `<div class="mnote">${esc(opts.note)}</div>` : ""}
+    ${foot}
+  </article>`;
+}
+
+function nextOf(list) { return list.find(m => active(m) && !outcome(m)); }
+function nextHTML(m, where) {
+  if (!m) return "";
+  const s = sidesOf(m);
+  const side = id => `<div class="team">${crest(id, "lg")}<b>${esc(nameOf(id))}</b><small>${esc(PL[id].t)}</small></div>`;
+  return `<div class="next" aria-live="polite">
+    <div class="nh"><span>Próximo jogo</span><span>Jogo ${m.n} · ${esc(where(m))}</span></div>
+    <div class="nb">${side(s.h.id)}<span class="x">X</span>${side(s.a.id)}</div>
+  </div>`;
+}
+function champHTML(id) {
+  return `<div class="champ">${crest(id, "lg")}<small>Campeão da Copa Simon 2.0</small><strong>${esc(nameOf(id))}</strong><small>${esc(PL[id].t)}</small></div>`;
+}
+
+function tableHTML(g) {
+  const s = standings(g);
+  const rows = s.list.map((x, i) => `<tr class="${i < 2 ? "q" : ""}">
+    <td class="pos">${i + 1}</td>
+    <td class="pl"><div class="plc">${crest(x.p, "sm")}<div><b>${esc(nameOf(x.p))}</b><small>${esc(PL[x.p].t)}</small></div></div></td>
+    <td class="pts">${x.pts}</td><td>${x.j}</td><td>${x.v}</td><td>${x.e}</td><td>${x.d}</td><td>${x.gp}</td><td>${x.gc}</td><td>${x.sg > 0 ? "+" + x.sg : x.sg}</td>
+  </tr>`).join("");
+  return `<div class="tcard">
+    <header><h3>Grupo ${g}</h3><span>${s.played} de 10 jogos</span></header>
+    <div class="scroll"><table>
+      <thead><tr><th></th><th class="pl">Jogador</th><th title="Pontos">Pts</th><th title="Jogos">J</th><th title="Vitórias">V</th><th title="Empates">E</th><th title="Derrotas">D</th><th title="Gols pró">GP</th><th title="Gols contra">GC</th><th title="Saldo de gols">SG</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <div class="tnote"><i></i>Semifinal · Desempate: pontos, saldo, gols pró, confronto direto</div>
+  </div>`;
+}
+
+function head(kick, title, text, lower) {
+  return `<div class="sec-head"><span class="kick ${lower ? "lower" : ""}">${esc(kick)}</span><h2>${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ""}</div>`;
+}
+
+function viewGrupos() {
+  const where = m => m.grp ? `Grupo ${m.grp} · ${m.round}ª rodada` : m.tag;
+  const nx = nextOf(GM);
+  const o23 = outcome(BY.g23);
+  const champ = o23 ? sidesOf(BY.g23)[o23].id : null;
+  const rounds = ROUNDS.map((r, ri) => {
+    const ms = GM.filter(m => m.round === ri + 1);
+    return `<div class="round">
+      <div class="round-head"><h3>${ri + 1}ª rodada</h3><span>Folgam: ${esc(r.folga.map(nameOf).join(" e "))}</span></div>
+      <div class="grid4">${ms.map(m => matchHTML(m, { tag: "Grupo " + m.grp, next: m === nx })).join("")}</div>
+    </div>`;
+  }).join("");
+  return `
+    ${champ ? champHTML(champ) : nextHTML(nx, where)}
+    <section class="block">
+      ${head("Fase de grupos", "Classificação", "Todos contra todos dentro do grupo. Os 2 primeiros de cada grupo vão para a semifinal.")}
+      <div class="tables">${tableHTML("A")}${tableHTML("B")}</div>
+    </section>
+    <section class="block">
+      ${head("20 jogos", "Rodadas", "O primeiro nome de cada jogo joga em casa.")}
+      ${rounds}
+    </section>
+    <section class="block">
+      ${head("Mata-mata", "Fase final", "1º do A x 2º do B e 1º do B x 2º do A. Na final, joga em casa quem fez a melhor campanha. Empate vai para os pênaltis.")}
+      <div class="grid4">${["g21", "g22", "g23"].map(id => matchHTML(BY[id], { next: BY[id] === nx })).join("")}</div>
+    </section>`;
+}
+
+function viewDupla() {
+  const nx = nextOf(DM);
+  const losses = {}; Object.keys(PL).forEach(p => losses[p] = 0);
+  DM.forEach(m => { const o = outcome(m); if (!o || !active(m)) return; const s = sidesOf(m); losses[s[o === "h" ? "a" : "h"].id]++; });
+  let champ = null;
+  const o18 = outcome(BY.d18), o19 = outcome(BY.d19);
+  if (o18 === "h") champ = sidesOf(BY.d18).h.id;
+  else if (o18 === "a" && o19) champ = sidesOf(BY.d19)[o19].id;
+  const cols = br => {
+    const names = [...new Set(DM.filter(m => m.br === br).map(m => m.col))];
+    return names.map(c => `<div class="col"><h3>${esc(c)}</h3><div class="stack">${DM.filter(m => m.br === br && m.col === c).map(m => matchHTML(m, { br, next: m === nx })).join("")}</div></div>`).join("");
+  };
+  const chips = Object.keys(PL).sort((a, b) => PL[a].seed - PL[b].seed).map(p => {
+    const l = losses[p];
+    const st = p === champ ? ["champ-chip", "Campeão"] : l === 0 ? ["s0", "Invicto"] : l === 1 ? ["s1", "Na lower"] : ["s2", "Eliminado"];
+    return `<div class="chip ${st[0]}"><i></i>${crest(p, "sm")}<span>${PL[p].seed}. ${esc(nameOf(p))}</span><em>${st[1]}</em></div>`;
+  }).join("");
+  const resetNote = o18 === "a" ? "Quem veio da lower ganhou o jogo 18. O jogo 19 decide o título."
+    : o18 === "h" ? "O invicto ganhou o jogo 18. Não precisa do jogo 19."
+    : "O jogo 19 só acontece se quem veio da lower ganhar o jogo 18.";
+  const label = m => ({ U: "Chave dos vencedores", L: "Chave dos perdedores", G: "Grande final" })[m.br] + " · " + m.col;
+  const j19 = active(BY.d19) || outcome(BY.d19) ? matchHTML(BY.d19, { next: BY.d19 === nx, tag: "Reset" })
+    : `<article class="match finalb"><header><span>Jogo 19</span><span>Reset</span></header><div class="mnote" style="padding-top:14px">Só se necessário: quem vem da lower precisa vencer a final duas vezes.</div></article>`;
+  return `
+    ${champ ? champHTML(champ) : nextHTML(nx, label)}
+    <section class="block">
+      ${head("Dupla eliminação", "Situação", "Duas derrotas e está fora. Os números são o Power Ranking.")}
+      <div class="status">${chips}</div>
+    </section>
+    <section class="block">
+      ${head("Upper bracket", "Chave dos vencedores", "Os 6 melhores do ranking entram direto nas quartas. Do 7º ao 10º jogam a preliminar.")}
+      <div class="bracket">${cols("U")}</div>
+    </section>
+    <section class="block">
+      ${head("Lower bracket", "Chave dos perdedores", "Quem perde na chave dos vencedores cai aqui e ganha mais uma chance.", true)}
+      <div class="bracket">${cols("L")}</div>
+    </section>
+    <section class="block">
+      ${head("Decisão", "Grande final", resetNote)}
+      <div class="grid4">${matchHTML(BY.d18, { next: BY.d18 === nx, tag: "Final" })}${j19}</div>
+    </section>`;
+}
+
+let route = "grupos";
+function render() {
+  const view = document.getElementById("view");
+  const f = document.activeElement;
+  const fid = f && f.id && f.id.startsWith("in-") ? f.id : null;
+  const fval = fid ? f.value : null;
+  view.innerHTML = route === "dupla" ? viewDupla() : viewGrupos();
+  document.getElementById("tab-grupos").setAttribute("aria-current", route === "grupos" ? "page" : "false");
+  document.getElementById("tab-dupla").setAttribute("aria-current", route === "dupla" ? "page" : "false");
+  if (fid) { const el = document.getElementById(fid); if (el && !el.disabled) { el.value = fval; el.focus(); } }
+}
+function onHash() { route = location.hash === "#dupla" ? "dupla" : "grupos"; render(); }
+window.addEventListener("hashchange", onHash);
+
+/* ---------- Persistência ---------- */
+let db = null;
+const LS = "copa-simon-2";
+const chains = {};
+function setSync(cls, txt) { const s = document.getElementById("sync"); s.className = "sync " + cls; document.getElementById("sync-txt").textContent = txt; }
+function showErr(t) { const e = document.getElementById("err"); e.textContent = t; e.hidden = !t; }
+function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} }
+function loadLocal() { try { const o = JSON.parse(localStorage.getItem(LS) || "{}"); ["grupos", "dupla"].forEach(c => { store[c] = {}; Object.entries(o[c] || {}).forEach(([k, v]) => { if (BY[k]) store[c][k] = clean(v); }); }); } catch (e) {} }
+
+function persist(id) {
+  const c = collOf(id), val = store[c][id];
+  if (!db) { saveLocal(); return; }
+  const empty = !val || (val.h == null && val.a == null);
+  chains[id] = (chains[id] || Promise.resolve()).then(() => {
+    const ref = db.collection(c).doc(id);
+    return empty ? ref.delete() : ref.set({ h: val.h, a: val.a, pen: val.pen });
+  }).then(() => showErr("")).catch(e => {
+    if (e && e.code === "invalid_argument") { canWrite = false; setSync("warn", "Somente leitura"); render(); showErr("Você não tem permissão para lançar placares nesta página."); }
+    else if (e && e.code === "quota_exceeded") showErr("O espaço de dados da página acabou.");
+    else showErr("Não foi possível salvar o placar. Confira a conexão e tente de novo.");
+  });
+}
+
+function setScore(id, k, raw) {
+  const c = collOf(id);
+  const r = { ...clean(store[c][id]) };
+  const v = raw === "" ? null : Math.max(0, Math.min(99, parseInt(raw, 10)));
+  r[k] = Number.isNaN(v) ? null : v;
+  if (!(r.h != null && r.a != null && r.h === r.a)) r.pen = null;
+  store[c][id] = r;
+  persist(id); render();
+}
+
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.matches && t.matches("input.score")) setScore(t.dataset.id, t.dataset.k, t.value.trim());
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.matches && e.target.matches("input.score")) e.target.blur();
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.pen) {
+    const id = b.dataset.id, c = collOf(id);
+    store[c][id] = { ...clean(store[c][id]), pen: b.dataset.pen }; persist(id); render();
+  } else if (b.dataset.clear) {
+    const id = b.dataset.clear; delete store[collOf(id)][id]; persist(id); render();
+  }
+});
+
+async function boot() {
+  onHash();
+  const api = window.claude && window.claude.use ? await window.claude.use("db").catch(() => null) : null;
+  if (!api) {
+    loadLocal(); render();
+    setSync("warn", "Placares salvos neste aparelho");
+    return;
+  }
+  db = api;
+  try {
+    const user = await window.claude.use("user");
+    const w = user ? await user.can("data.write") : null;
+    if (w === false) { canWrite = false; setSync("warn", "Somente leitura"); }
+  } catch (e) {}
+  if (canWrite) setSync("", "Carregando placares…");
+  render();
+  const loaded = { grupos: false, dupla: false };
+  const timer = setTimeout(() => { if (!loaded.grupos || !loaded.dupla) setSync("warn", "Sem conexão com os placares ainda"); }, 10000);
+  ["grupos", "dupla"].forEach(c => {
+    db.collection(c).onSnapshot(snap => {
+      const o = {};
+      snap.docs.forEach(d => { if (BY[d.id]) o[d.id] = clean(d.data()); });
+      store[c] = o;
+      if (!snap.metadata.fromCache) loaded[c] = true;
+      if (loaded.grupos && loaded.dupla) { clearTimeout(timer); if (canWrite) setSync("live", "Ao vivo · todos veem os mesmos placares"); }
+      render();
+    }, () => { clearTimeout(timer); setSync("warn", "Placares fora do ar. Recarregue a página."); });
+  });
+}
+boot();
+</script>
+
+</body>
+</html>
