@@ -1,6 +1,6 @@
 # Copa Simon 2.0
 
-Tabela, jogos e chave da **Copa Simon 2.0**: o campeonato de PES 2021 (modpack SP Football Life 2026) da turma, na edição de formatura, em Salvador, em janeiro de 2027.
+Tabela, jogos e chave da **Copa Simon 2.0**: o campeonato de PES 2021 (modpack SP Football Life 2026) da turma na edição especial de formatura.
 
 **Site:** https://juanreis03.github.io/copa-simon/
 
@@ -19,11 +19,11 @@ Tabela, jogos e chave da **Copa Simon 2.0**: o campeonato de PES 2021 (modpack S
 | 9 | Ícaro | Fluminense |
 | 10 | Davi | Flamengo |
 
-A ordem é o Power Ranking, usado para definir os confrontos da dupla eliminação.
+A ordem vem do Power Ranking da primeira Copa Simons (realizada no SAJ Simons 2026), é usado para definir os confrontos da dupla eliminação e os cabeças de chaves/integrantes dos grupos.
 
 ## Formatos
 
-O site tem os dois formatos em abas. Use o que a turma escolher.
+O site tem os dois formatos em abas. Qual formato usaremos será decidido em votação.
 
 ### Grupos + mata-mata (`#grupos`)
 
@@ -47,7 +47,7 @@ O site tem os dois formatos em abas. Use o que a turma escolher.
 ## Como usar no dia
 
 1. Abra o site no aparelho que vai lançar os resultados (de preferência o notebook ligado na TV).
-2. Os jogos são disputados no PES pelo modo **Amistoso**, escolhendo os dois times da vez.
+2. Os jogos são disputados no PES pelo modo **Partida Local**, escolhendo os dois times da vez.
 3. Ao fim de cada jogo, digite os gols de cada lado. A tabela, a chave e o destaque de **Próximo jogo** se atualizam sozinhos.
 4. Empate no mata-mata: aparece a opção de marcar quem venceu nos pênaltis.
 5. Digitou errado? Use **Apagar placar** no jogo.
@@ -57,5 +57,3 @@ O site tem os dois formatos em abas. Use o que a turma escolher.
 ## Arquivos
 
 - `index.html`: o site inteiro (HTML, CSS e JavaScript num arquivo só, sem dependências além das fontes do Google Fonts).
-
-Os escudos do site são ilustrativos, nas cores de cada time.
